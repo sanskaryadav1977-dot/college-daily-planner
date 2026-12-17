@@ -9,7 +9,30 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <main class="auth-screen" id="authScreen">
+      <section class="auth-card">
+        <a class="brand auth-brand" href="#" aria-label="Daymark home">
+          <span class="brand-mark">D</span>
+          <span>daymark</span>
+        </a>
+        <p class="eyebrow">YOUR SPACE TO PLAN</p>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="auth-description">Sign in to keep your schedule, exams, and goals synced securely.</p>
+        <form id="authForm">
+          <label>Email
+            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required />
+          </label>
+          <button class="submit-button" id="authSubmit" type="submit">Sign in</button>
+        </form>
+        <p class="auth-switch" id="authSwitch">New to Daymark? <button type="button" id="authModeButton">Create an account</button></p>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <div class="app-shell" id="appShell" hidden>
       <aside class="sidebar">
         <a class="brand" href="#" aria-label="Daymark home">
           <span class="brand-mark">D</span>
@@ -58,7 +81,7 @@
       <main class="main-content">
         <header class="topbar">
           <div>
-            <p class="eyebrow" id="todayLabel">MONDAY · WEEK 14</p>
+            <p class="eyebrow" id="todayLabel"></p>
             <h1 id="pageTitle">Good morning, Alex</h1>
           </div>
           <div class="top-actions">
@@ -68,6 +91,7 @@
             <button class="add-button" id="addTaskButton">
               <span>+</span> Add task
             </button>
+            <button class="sign-out-button" id="signOutButton">Sign out</button>
           </div>
         </header>
 
@@ -120,46 +144,18 @@
             <section class="panel exam-panel">
               <div class="panel-heading">
                 <h2>Upcoming exams</h2>
-                <button class="dots-button" aria-label="More exam options">•••</button>
+                <button class="small-add-button" id="addExamButton" aria-label="Add exam">+</button>
               </div>
-              <div class="exam-list">
-                <article class="exam-item">
-                  <div class="exam-date"><strong>24</strong><span>MAR</span></div>
-                  <div class="exam-info">
-                    <strong>Data Structures</strong>
-                    <span>CS201 · 10:00 AM</span>
-                  </div>
-                  <span class="exam-days">4d</span>
-                </article>
-                <article class="exam-item">
-                  <div class="exam-date purple"><strong>28</strong><span>MAR</span></div>
-                  <div class="exam-info">
-                    <strong>Business Ethics</strong>
-                    <span>MG204 · 2:00 PM</span>
-                  </div>
-                  <span class="exam-days">8d</span>
-                </article>
-              </div>
-              <button class="panel-link">View all exams <span>→</span></button>
+              <div class="exam-list" id="examList"></div>
+              <p class="empty-note" id="examEmpty" hidden>No upcoming exams. Add an exam to get started.</p>
             </section>
 
             <section class="panel goals-panel">
               <div class="panel-heading">
                 <h2>Weekly goals</h2>
-                <button class="dots-button" aria-label="More goal options">•••</button>
+                <span class="week-goal-label" id="goalWeekLabel"></span>
               </div>
-              <div class="goal">
-                <div class="goal-copy"><span>Deep work</span><strong id="deepWorkText">6 / 10 hrs</strong></div>
-                <div class="progress-track"><div class="progress-fill green-fill" style="width: 60%"></div></div>
-              </div>
-              <div class="goal">
-                <div class="goal-copy"><span>Exercise</span><strong>3 / 5 days</strong></div>
-                <div class="progress-track"><div class="progress-fill orange-fill" style="width: 60%"></div></div>
-              </div>
-              <div class="goal">
-                <div class="goal-copy"><span>Reading</span><strong>120 / 200 pages</strong></div>
-                <div class="progress-track"><div class="progress-fill purple-fill" style="width: 60%"></div></div>
-              </div>
+              <div id="goalsList"></div>
             </section>
 
             <section class="quote-card">
@@ -209,6 +205,33 @@
       </form>
     </dialog>
 
-    <script src="app.js"></script>
+    <dialog class="task-dialog" id="examDialog">
+      <form method="dialog" id="examForm">
+        <div class="dialog-heading">
+          <div>
+            <p>IMPORTANT DATE</p>
+            <h2>Add an exam</h2>
+          </div>
+          <button type="button" class="close-button" id="closeExamDialog" aria-label="Close">×</button>
+        </div>
+        <label>Exam name
+          <input id="examName" type="text" placeholder="e.g. Data Structures" required />
+        </label>
+        <label>Course code
+          <input id="examCourse" type="text" placeholder="e.g. CS201" required />
+        </label>
+        <div class="form-row">
+          <label>Date
+            <input id="examDate" type="date" required />
+          </label>
+          <label>Time
+            <input id="examTime" type="time" value="10:00" required />
+          </label>
+        </div>
+        <button class="submit-button" type="submit">Save exam</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
   </body>
 </html>
